@@ -1,0 +1,74 @@
+export type RoleName = string;
+
+export type User = {
+  id: number;
+  email: string;
+  nik?: string;
+  nama_lengkap: string;
+  role?: RoleName;
+  role_name?: RoleName;
+  permissions?: string[];
+  atasan_id?: number | null;
+  atasan_name?: string;
+  department_id?: number;
+  department_name?: string;
+  jabatan?: string;
+  tanggal_masuk_kerja?: string;
+  status_karyawan?: 'Kontrak' | 'Tetap' | 'Probation';
+  akhir_kontrak?: string;
+  jenis_kelamin?: 'Laki-laki' | 'Perempuan';
+  pendidikan?: string;
+  asal_sekolah?: string;
+  agama?: string;
+  tempat_lahir?: string;
+  tanggal_lahir?: string;
+  status_pernikahan?: string;
+  jumlah_tanggungan?: number;
+  no_ktp?: string;
+  alamat_ktp?: string;
+  alamat_domisi?: string;
+  no_telp?: string;
+  no_telp_darurat?: string;
+  nama_bank?: string;
+  no_rekening?: string;
+  status_jp?: 'Ya' | 'Tidak';
+  sisa_cuti?: number;
+  gaji_pokok?: number;
+};
+
+export type UserSummary = {
+  id: number;
+  nik: string;
+  nama_lengkap: string;
+  jabatan: string;
+  role_name: RoleName;
+  department_name?: string;
+  atasan_name?: string;
+  atasan_id?: number | null;
+  gaji_pokok?: number;
+};
+
+export type KpiEvaluationItem = {
+  user_id: number;
+  nik: string;
+  nama_lengkap: string;
+  jabatan: string;
+  role_name: RoleName;
+  department_name?: string;
+  gaji_pokok: number;
+  is_self: boolean;
+  evaluated: boolean;
+  kpi_status: string;
+  attendance_score: number;
+  live_attendance_score: number;
+  approved_hadir: number;
+  late_count: number;
+  productivity_score: number;
+  quality_score: number;
+  teamwork_score: number;
+  total_score: number;
+  grade: 'A' | 'B' | 'C' | 'D' | '-';
+  incentive_percent: number;
+  incentive_amount: number;
+  notes: string;
+};

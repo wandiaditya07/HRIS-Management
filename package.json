@@ -1,0 +1,17 @@
+{
+  "name": "final-hris-monorepo",
+  "version": "2.0.0",
+  "private": true,
+  "description": "HRIS Terintegrasi (Backend Node/Express + Frontend Expo React Native)",
+  "scripts": {
+    "start": "concurrently -n \"API,APP\" -c \"cyan,green\" \"npm --prefix hris-backend run dev\" \"npm --prefix hris-frontend-expo run start\"",
+    "start:web": "concurrently -n \"API,WEB\" -c \"cyan,magenta\" \"npm --prefix hris-backend run dev\" \"npm --prefix hris-frontend-expo run web\"",
+    "start:tunnel": "concurrently -n \"API,EXPO\" -c \"cyan,green\" \"npm --prefix hris-backend run dev\" \"npx --prefix hris-frontend-expo expo start --tunnel\"",
+    "backend": "npm --prefix hris-backend run dev",
+    "frontend": "npm --prefix hris-frontend-expo run start",
+    "install:all": "npm install && npm --prefix hris-backend install && npm --prefix hris-frontend-expo install"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}

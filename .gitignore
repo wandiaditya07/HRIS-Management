@@ -1,0 +1,31 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Environment & Secrets (NEVER commit real .env files)
+.env
+.env.local
+.env.*.local
+**/.env
+**/.env.local
+
+# Expo / Build outputs
+.expo/
+**/.expo/
+dist/
+web-build/
+
+# Uploaded user files (selfies, attachments, receipts)
+hris-backend/uploads/
+
+# Logs & OS artifacts
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Local thesis drafts / scratch exports
+LAPORAN TA FINAL WANDI GANTENG.docx
+laporan_ta_extracted.txt
+laporan_ta_utf8.txt
