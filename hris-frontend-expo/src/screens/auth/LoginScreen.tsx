@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import {
   KeyboardAvoidingView,
   Platform,
+  Pressable,
   ScrollView,
   StyleSheet,
   View,
@@ -16,6 +17,13 @@ import { MyHrisLogo } from '../../components/ui/MyHrisLogo';
 import { Palette, heroShadow } from '../../theme/theme';
 
 const formatWaktu = (val: number): string => (val < 10 ? `0${val}` : `${val}`);
+const IS_DEMO_MODE = Platform.OS === 'web' && process.env.EXPO_PUBLIC_DEMO_MODE === 'true';
+const DEMO_ACCOUNTS = [
+  { role: 'Admin', email: 'admin@myhris.id', password: 'admin123', nama: 'Admin HRIS' },
+  { role: 'Direktur', email: 'fuad@myhris.id', password: 'password123', nama: 'Fuad Irwan' },
+  { role: 'Manager', email: 'ambalang@myhris.id', password: 'password123', nama: 'Ambalang' },
+  { role: 'Officer', email: 'wandi@myhris.id', password: 'password123', nama: 'Wandi Aditya' },
+];
 
 const LoginScreen = () => {
   const [email, setEmail] = useState<string>('');
@@ -163,6 +171,29 @@ const LoginScreen = () => {
               <Text style={styles.helpHint}>
                 Lupa password atau kendala akun? Hubungi Admin HR perusahaan.
               </Text>
+
+              {IS_DEMO_MODE ? (
+                <View style={styles.demoBox}>
+                  <Text style={styles.demoTitle}>Akun Demo</Text>
+                  <View style={styles.demoGrid}>
+                    {DEMO_ACCOUNTS.map((acc) => (
+                      <Pressable
+                        key={acc.email}
+                        style={({ pressed }) => [styles.demoCard, pressed && { opacity: 0.78 }]}
+                        onPress={() => {
+                          setEmail(acc.email);
+                          setPassword(acc.password);
+                          setErrorMsg('');
+                        }}
+                      >
+                        <Text style={styles.demoCardRole} numberOfLines={1}>{`${acc.role} — ${acc.nama}`}</Text>
+                        <Text style={styles.demoCardMeta} numberOfLines={1}>{acc.email}</Text>
+                        <Text style={styles.demoCardMeta}>{`pw: ${acc.password}`}</Text>
+                      </Pressable>
+                    ))}
+                  </View>
+                </View>
+              ) : null}
             </View>
           </View>
         </ScrollView>
@@ -295,6 +326,37 @@ const styles = StyleSheet.create({
   inputOutline: { borderRadius: 16 },
   loginBtn: { marginTop: 8, borderRadius: 999 },
   helpHint: { fontSize: 12, color: Palette.textSubtle, textAlign: 'center', marginTop: 16 },
+  demoBox: {
+    marginTop: 18,
+    backgroundColor: Palette.surfaceAlt,
+    borderWidth: 1,
+    borderColor: Palette.border,
+    borderRadius: 18,
+    padding: 12,
+  },
+  demoTitle: {
+    fontSize: 11.5,
+    fontWeight: '800',
+    color: Palette.textMuted,
+    marginBottom: 8,
+  },
+  demoGrid: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 8,
+  },
+  demoCard: {
+    flexBasis: '48%',
+    flexGrow: 1,
+    backgroundColor: Palette.white,
+    borderWidth: 1,
+    borderColor: Palette.border,
+    borderRadius: 12,
+    paddingHorizontal: 10,
+    paddingVertical: 8,
+  },
+  demoCardRole: { fontSize: 11.5, fontWeight: '800', color: Palette.text },
+  demoCardMeta: { fontSize: 10, color: Palette.textMuted, marginTop: 2 },
 });
 
 export default LoginScreen;
